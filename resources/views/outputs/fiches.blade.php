@@ -1,48 +1,61 @@
 @extends('layouts.master')
+@section('bodyClass', 'inner-page')
 
 @section('pageTitle', 'Fiches Techniques / '.$axe)
 
 
 @section('content')
-    <div class="container-fluid bg-dark py-5 bg-header" style="margin-bottom: 90px;">
-        <div class="row py-5">
-            <div class="col-12 pt-lg-5 mt-lg-5 text-center">
-                <p class="display-4 text-white animated zoomIn">Outputs / Fiches Techniques </p>
-                <i class="bi bi-circle text-white px-2"></i>
-                <h3 class="text-white animated zoomIn">
-                    <span class="text-warning">
-            </div>
+@include('partials.site_header', ['title' => 'Fiches techniques', 'section' => 'Résultats et ressources', 'description' => 'Accédez aux fiches techniques et aux connaissances pratiques du projet.', 'axis' => $axe])
+</div>{{-- Close the shared navigation header. --}}
+
+<main class="site-content">
+
+<div class="container mb-5">
+    <div class="row justify-content-center mb-5">
+        <div class="col-12 text-center">
+            <h2 class="text-gradient">Toutes les Fiches Techniques</h2>
         </div>
     </div>
-    </div>{{-- close nav header --}}
-    <div class="section-title text-center position-relative pb-3 mb-4 mx-auto bg-white p-4 rounded" style="max-width: 600px;">
-        <h3 class="mb-0">Fiches techniques ({{$axe}})</h3>
-    </div>
-    <div class="container">
-        {{-- {{dd($fiches)}} --}}
-        @empty( !$fiches)
+
+    @if(isset($fiches) && $fiches->isNotEmpty())
+        <div class="row g-4 justify-content-center">
             @foreach ($fiches as $fiche)
-                <div class="col-lg-3 wow slideInUp " data-wow-delay="0.3s"
-                    style="visibility: visible; animation-delay: 0.3s; animation-name: slideInUp;">
-                    <div class="team-item bg-light rounded overflow-hidden border border-primary">
-                        <div class="team-img position-relative overflow-hidden">
-                            <img class="img-fluid w-100" src="{{ url('storage/' . $fiche->image) }}"
-                                alt="{{ url($fiche->titre) }}">
-                            <div class="team-social">
-                                <a class="btn btn-sm btn-secondary rounded px-2"
-                                    href="{{ url('storage/' . $fiche->fichier) }}">Visualiser la fiche</a>
+                <div class="col-lg-3 col-md-6 " data-wow-delay="0.1s">
+                    <div class="meth-output-card site-image-card">
+                        <div class="meth-card-img-wrapper">
+                            @if($fiche->image)
+                                <img src="{{ url('storage/' . $fiche->image) }}" alt="{{ $fiche->titre }}">
+                            @else
+                                <div class="w-100 h-100 d-flex align-items-center justify-content-center text-muted" style="background: #f8f9fa;">
+                                    <i class="fa fa-image fs-1 opacity-25"></i>
+                                </div>
+                            @endif
+                            <div class="meth-card-overlay">
+                                @if($fiche->fichier)
+                                    <a class="meth-btn-white text-decoration-none" href="{{ url('storage/' . $fiche->fichier) }}" target="_blank" rel="noopener noreferrer">
+                                        <i class="fa fa-eye me-1"></i> Visualiser
+                                    </a>
+                                @endif
                             </div>
                         </div>
-                        <div class="text-center py-4 bg-white">
-                            <h5 class="text-primary text-uppercase">{{ $fiche->titre }}</h5>
-                            {{-- <hr class="w-50 mx-auto bg-dark"> --}}
+                        <div class="meth-card-body">
+                            <h5 class="meth-output-title text-uppercase">{{ $fiche->titre }}</h5>
                         </div>
                     </div>
                 </div>
             @endforeach
-            {{-- @include('partials.resultats_axe_template', ['rapports' => $rapports]) --}}
-        @else
-            Pas de fiches pour le moment
-        @endempty
-    </div>
+        </div>
+    @else
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <div class="alert alert-light text-muted border-0 shadow-sm rounded-4 p-5" role="alert">
+                    <i class="fa fa-clipboard mb-3 fs-1 d-block text-gray-300"></i>
+                    <h4 class="fw-bold">Pas de fiches techniques</h4>
+                    <p class="mb-0">Aucune fiche n'est disponible pour le moment.</p>
+                </div>
+            </div>
+        </div>
+    @endif
+</div>
+</main>
 @endsection

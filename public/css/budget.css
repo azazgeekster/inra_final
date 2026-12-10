@@ -1,0 +1,32 @@
+.budget-hero { padding-top: 128px; padding-bottom: 56px; }
+.budget-hero h1 { font-size: clamp(34px, 4vw, 52px); }
+.budget-hero p { margin-bottom: 0; }
+.budget-breadcrumb { display: flex; flex-wrap: wrap; gap: 12px; color: #d4e1d4; font-size: 12px; margin-bottom: 32px; }
+.budget-breadcrumb a { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.budget-breadcrumb a:hover { color: #d2e8bd; }
+.budget-content { padding-top: 48px; padding-bottom: 32px; min-height: 360px; }
+.budget-count { display: inline-block; padding: 9px 14px; border-radius: 6px; background: #eaf1e4; color: #42663b; font-size: 12px; }
+.budget-document { display: flex; flex-direction: column; height: 100%; padding: 28px; border: 1px solid #e0e7dc; border-radius: 10px; background: #fff; transition: border-color .2s, box-shadow .2s; }
+.budget-document:hover { border-color: #89aa7b; box-shadow: 0 10px 24px rgba(27, 59, 40, .06); }
+.budget-document-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+.budget-document-top .home-resource-icon { margin: 0; }
+.budget-document-type { color: #74826e; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.budget-document h3 { font-size: 19px; line-height: 1.55; color: #193b2c; margin-bottom: 14px; overflow-wrap: anywhere; }
+.budget-date { display: flex; gap: 9px; align-items: center; color: #69776a; font-size: 13px; margin-bottom: 28px; }
+.budget-document-action, .budget-document-unavailable { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 20px; border-top: 1px solid #edf0e9; font-size: 13px; }
+.budget-document-action { color: #397149; font-weight: 600; }
+.budget-document-action:hover { color: #193b2c; text-decoration: underline; text-underline-offset: 4px; }
+.budget-document-unavailable { color: #788173; }
+.budget-empty { padding: 56px 24px; background: #fff; border: 1px dashed #cbd8c5; border-radius: 10px; text-align: center; }
+.budget-empty .home-resource-icon { margin: 0 auto 22px; }
+.budget-empty h3 { color: #193b2c; font-size: 21px; }
+.budget-empty p { max-width: 460px; margin: 14px auto 24px; font-size: 14px; line-height: 1.8; }
+.budget-empty-link { color: #397149; font-size: 13px; font-weight: 600; }
+@media (max-width: 991.98px) {
+    .budget-hero { padding-top: 40px; padding-bottom: 44px; }
+}
+@media (max-width: 767.98px) {
+    .budget-content { padding: 36px 24px 20px; }
+    .budget-breadcrumb { margin-bottom: 26px; }
+    .budget-document { padding: 24px; }
+}

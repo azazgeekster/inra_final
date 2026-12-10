@@ -1,74 +1,79 @@
 @extends('layouts.master')
+@section('bodyClass', 'inner-page')
 
 @section('pageTitle', 'Thèses '.$axe)
 
 
 @section('content')
-    {{-- @include('partials.page_header', ['titre_axe'=>$titre_axe, 'rapports'=>$rapports]) --}}
-    <div class="container-fluid bg-dark py-5 bg-header" style="margin-bottom: 90px;">
-        <div class="row py-5">
-            <div class="col-12 pt-lg-5 mt-lg-5 text-center">
-                <p class="display-4 text-white animated zoomIn">Outputs / Thèses</p>
-                <i class="bi bi-circle text-white px-2"></i>
-                <h3 class="text-white animated zoomIn">
-                    <span class="text-warning">
+@include('partials.site_header', ['title' => 'Thèses', 'section' => 'Résultats et ressources', 'description' => 'Découvrez les travaux de thèse, leurs auteurs et leurs encadrants.', 'axis' => $axe])
+</div>{{-- Close the shared navigation header. --}}
 
-            </div>
+<main class="site-content">
+
+<div class="container mb-5">
+    <div class="row justify-content-center mb-5">
+        <div class="col-12 text-center">
+            <h2 class="text-gradient">Liste des Thèses</h2>
         </div>
     </div>
-    </div>{{-- close nav header --}}
-    <div class="section-title text-center position-relative pb-3 mb-4 mx-auto bg-white p-4 rounded" style="max-width: 600px;">
-        <h1 class="mb-0">Thèses</h1>
-    </div>
-    <div class="container">
-        {{-- {{dd($rapports)}} --}}
-        {{-- {{$theses}} --}}
-        @empty(!$theses)
-            <div class="row">
-                @foreach ($theses as $these)
-                    <div class="col-lg-3 col-md-6 wow zoomIn" data-wow-delay="0.3s"
-                        style="visibility: visible; animation-delay: 0.3s; animation-name: zoomIn;">
-                        <div
-                            class="service-item bg-light  d-flex flex-column align-items-center justify-content-center text-center border border-3">
-                            <div class="service-icon">
-                                <i class="fa fa-graduation-cap text-white fs-3"></i>
-                            </div>
-                            <h5 class="mb-1">{{ $these->titre }}</h5>
-                            <hr class="w-50 mx-auto bg-dark">
-                            <span class="text-dark fw-bold"> Auteur: <a class=""
-                                    href="">{{ $these->auteur }}</a></span>
-                            <a class="btn btn-sm btn-outline-danger p-3 mt-1 rounded  py-0"
-                                href="{{ url('storage/' . $these->fichier) }}">
-                                <i class="fa fa-file-pdf-o "></i> PDF
-                            </a>
+
+    @if(isset($theses) && $theses->isNotEmpty())
+        <div class="row g-4 justify-content-center">
+            @foreach ($theses as $these)
+                <div class="col-lg-4 col-md-6 " data-wow-delay="0.1s">
+                    <div class="meth-output-card">
+                        <div class="meth-output-icon">
+                            <i class="fa fa-graduation-cap"></i>
                         </div>
-                        <div class="accordion mb-2" id="acc{{ $these->id }}">
+                        <h4 class="meth-output-title">{{ $these->titre }}</h4>
+                        <p class="meth-output-author"><i class="fa fa-graduation-cap me-2"></i> {{ $these->auteur }}</p>
+
+                        @isset($these->fichier)
+                            <a class="meth-btn-outline text-decoration-none" href="{{ url('storage/' . $these->fichier) }}" target="_blank" rel="noopener noreferrer">
+                                <i class="fa fa-file-pdf-o"></i> Voir le PDF
+                            </a>
+                        @endisset
+
+                        <div class="accordion meth-accordion mt-auto w-100" id="acc{{ $these->id }}">
                             <div class="accordion-item">
-                                <h2 class="accordion-header" id="headingOne">
-                                    <button class="accordion-button text-dark" type="button" data-bs-toggle="collapse"
-                                        data-bs-target="#collapse{{ $these->id }}" aria-expanded="true" aria-controls="collapseOne">
+                                <h2 class="accordion-header" id="heading{{ $these->id }}">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#collapse{{ $these->id }}" aria-expanded="false" aria-controls="collapse{{ $these->id }}">
                                         Encadrants
                                     </button>
                                 </h2>
-                                <div id="collapse{{ $these->id }}" class="accordion-collapse collapse shoew" aria-labelledby="headingOne"
+                                <div id="collapse{{ $these->id }}" class="accordion-collapse collapse" aria-labelledby="heading{{ $these->id }}"
                                     data-bs-parent="#acc{{ $these->id }}">
-                                    <ul class="accordion-body list-group ms-2">
-                                        @foreach ($these->encadrants as $encadrant)
-                                            <li class="list-group-item"><a
-                                                    href="{{ route('equipes', ['type' => $encadrant->typeChercheur]) }}#{{ urlencode($encadrant->full_name) }}"
-                                                    class="text-dark mb-0">{{ $encadrant->full_name }}</a></li>
-                                        @endforeach
-                                    </ul>
+                                    <div class="accordion-body p-0">
+                                        <ul class="list-group list-group-flush text-start">
+                                            @foreach ($these->encadrants as $encadrant)
+                                                <li class="list-group-item">
+                                                    <i class="fa fa-chevron-right text-muted me-2" style="font-size: 0.8rem;"></i>
+                                                    <a href="{{ route('equipes', ['type' => $encadrant->typeChercheur]) }}#{{ urlencode($encadrant->full_name) }}">
+                                                        {{ $encadrant->full_name }}
+                                                    </a>
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                @endforeach
-                {{-- @include('partials.resultats_axe_template', ['rapports' => $rapports]) --}}
+                </div>
+            @endforeach
+        </div>
+    @else
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <div class="alert alert-light text-muted border-0 shadow-sm rounded-4 p-5" role="alert">
+                    <i class="fa fa-graduation-cap mb-3 fs-1 d-block text-gray-300"></i>
+                    <h4 class="fw-bold">Pas de thèses</h4>
+                    <p class="mb-0">Aucune thèse n'est disponible pour le moment.</p>
+                </div>
             </div>
-        @else
-            <span class="text-italic">Pas de thèses pour le moment</span>
-        @endempty
-    </div>
-
+        </div>
+    @endif
+</div>
+</main>
 @endsection

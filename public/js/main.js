@@ -13,7 +13,9 @@
     
     
     // Initiate the wowjs
-    new WOW().init();
+    if (typeof WOW !== "undefined") {
+        new WOW().init();
+    }
 
 
     // Sticky Navbar
@@ -55,10 +57,12 @@
 
 
     // Facts counter
+    if ($.fn.counterUp) {
     $('[data-toggle="counter-up"]').counterUp({
         delay: 10,
         time: 2000
     });
+    }
     
     
     // Back to top button
@@ -76,6 +80,7 @@
 
 
     // Testimonials carousel
+    if ($.fn.owlCarousel) {
     $(".testimonial-carousel").owlCarousel({
         autoplay: true,
         smartSpeed: 1500,
@@ -98,6 +103,8 @@
         }
     });
 
+
+    }
 
     // Vendor carousel
     // $('.vendor-carousel').owlCarousel({

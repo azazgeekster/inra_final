@@ -1,35 +1,74 @@
 @extends('layouts.master')
-@section('pageTitle', 'Gestion budget')
+
+@section('pageTitle', 'Gestion du budget — Projet DARED')
+@section('bodyClass', 'budget-page')
+
+@push('styles')
+    <link href="{{ asset('css/budget.css') }}" rel="stylesheet">
+@endpush
 
 @section('content')
-    <div class="container-fluid bg-dark py-5 bg-header" style="margin-bottom: 90px;">
-        <div class="row py-5">
-            <div class="col-12 pt-lg-5 mt-lg-5 text-center">
-                <p class="display-4 text-white animated zoomIn">Gestion budget</p>
-                <i class="fa fa-circle text-white px-2"></i>
-                {{-- {{ Breadcrumbs::render('doyen') }} --}}
-            </div>
+    <header class="home-hero budget-hero">
+        <div class="container">
+            <nav aria-label="Fil d’Ariane" class="budget-breadcrumb">
+                <a href="{{ url('/') }}">Accueil</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Gestion du budget</span>
+            </nav>
+            <span class="home-eyebrow">Management · Projet DARED</span>
+            <h1>Gestion du budget</h1>
+            <p>Retrouvez les documents budgétaires et les rapports financiers du projet.</p>
         </div>
-    </div>
-    </div>{{-- close nav header --}}
+    </header>
+    </div>{{-- Close the shared navigation header. --}}
 
-    <div class="container">
-
-        @foreach ($data as $budget)
-            <div class="col-lg-4 col-md-6 wow zoomIn" data-wow-delay="0.3s"
-                style="visibility: visible; animation-delay: 0.3s; animation-name: zoomIn;">
-                <div
-                    class="service-item bg-light rounded d-flex flex-column align-items-center justify-content-center text-center border border-3">
-                    <div class="service-icon">
-                        <i class="fa fa-money fs-1 text-white"></i>
-                    </div>
-                    <h4 class="mb-3">{{ $budget->titre}}</h4>
-                    <p class="ms-0 text-dark fw-bold"> <span class="text-primary">Date:</span> {{ $budget->date }}</p>
-                    <a class="btn btn-outline-danger btn-sm rounded" href="{{url('storage/'.$budget->fichier)}}">
-                        <i class="fa fa-file-pdf-o"></i>  Rapport
-                    </a>
-                </div>
+    <main class="container budget-content" aria-labelledby="budget-documents-title">
+        <div class="home-section-heading">
+            <div>
+                <span class="home-section-label">Suivi financier</span>
+                <h2 id="budget-documents-title">Documents budgétaires</h2>
             </div>
-        @endforeach
-    </div>
+            @if(isset($data) && $data->isNotEmpty())
+                <span class="budget-count">{{ $data->count() }} {{ $data->count() > 1 ? 'documents disponibles' : 'document disponible' }}</span>
+            @endif
+        </div>
+
+        @if(isset($data) && $data->isNotEmpty())
+            <div class="row g-4">
+                @foreach ($data as $budget)
+                    <div class="col-lg-4 col-md-6">
+                        <article class="budget-document">
+                            <div class="budget-document-top">
+                                <span class="home-resource-icon fa fa-file-text-o" aria-hidden="true"></span>
+                                <span class="budget-document-type">Budget</span>
+                            </div>
+                            <h3>{{ $budget->titre }}</h3>
+                            <p class="budget-date">
+                                <span class="fa fa-calendar-o" aria-hidden="true"></span>
+                                @if($budget->date)
+                                    <time datetime="{{ \Carbon\Carbon::parse($budget->date)->format('Y-m-d') }}">{{ \Carbon\Carbon::parse($budget->date)->format('d/m/Y') }}</time>
+                                @else
+                                    Date non renseignée
+                                @endif
+                            </p>
+                            @if(filled($budget->fichier))
+                                <a class="budget-document-action" href="{{ url('storage/' . $budget->fichier) }}" target="_blank" rel="noopener noreferrer" aria-label="Consulter le rapport : {{ $budget->titre }} (nouvel onglet)">
+                                    Consulter le rapport <span class="fa fa-external-link" aria-hidden="true"></span>
+                                </a>
+                            @else
+                                <span class="budget-document-unavailable">Rapport non disponible</span>
+                            @endif
+                        </article>
+                    </div>
+                @endforeach
+            </div>
+        @else
+            <div class="budget-empty">
+                <span class="home-resource-icon fa fa-folder-open-o" aria-hidden="true"></span>
+                <h3>Aucun document pour le moment</h3>
+                <p>Les documents budgétaires du projet seront disponibles ici dès leur publication.</p>
+                <a href="{{ url('/') }}" class="budget-empty-link">Retour à l’accueil <span aria-hidden="true">→</span></a>
+            </div>
+        @endif
+    </main>
 @endsection

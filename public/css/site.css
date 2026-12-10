@@ -1,0 +1,99 @@
+/* Shared public pages: match the project homepage and budget documents. */
+.site-hero { padding: 128px 0 56px; }
+.site-hero h1 { font-size: clamp(34px, 4vw, 52px); }
+.site-hero p { margin-bottom: 0; }
+.site-breadcrumb { display: flex; flex-wrap: wrap; gap: 12px; color: #d4e1d4; font-size: 12px; margin-bottom: 32px; }
+.site-breadcrumb a { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.site-breadcrumb a:hover { color: #d2e8bd; }
+.site-axis { display: inline-block; margin-top: 22px; padding: 8px 14px; border: 1px solid #8ca18a; border-radius: 6px; color: #e4edcf; font-size: 13px; line-height: 1.8; }
+.site-axis span { margin: 0 8px; }
+.site-content { padding: 48px 0 16px; min-height: 340px; overflow-wrap: anywhere; }
+.site-content h2 { color: #193b2c; font-size: 28px; line-height: 1.4; letter-spacing: -.025em; }
+.site-content .text-gradient { color: #193b2c; }
+.site-content .text-dark { color: #193b2c !important; }
+.site-content .text-muted { color: #657466 !important; }
+.site-content .alert-light { background: #fff; border: 1px dashed #cbd8c5 !important; border-radius: 10px; box-shadow: none !important; }
+.site-content .alert h4 { font-size: 21px; color: #193b2c; }
+.site-content .alert p { font-size: 14px; line-height: 1.8; }
+.site-content .alert > .fa { color: #678358; }
+.meth-card, .meth-summary-box, .meth-map-container, .site-prose, .meth-output-card, .meth-team-card, .meth-thesard-card { background: #fff; border: 1px solid #e0e7dc; border-radius: 10px; }
+.meth-card, .meth-summary-box, .site-prose { padding: 32px; }
+.meth-card { scroll-margin-top: 110px; }
+.meth-summary-list { list-style: none; padding: 0; margin: 0; }
+.meth-summary-link { display: flex; gap: 14px; padding: 18px 20px; background: #f5f8f1; border: 1px solid #e0e7dc; border-radius: 6px; color: #397149; font-size: 14px; line-height: 1.7; margin-bottom: 12px; }
+.meth-summary-link::before { content: '→'; }
+.meth-summary-link:hover { color: #193b2c; border-color: #89aa7b; }
+.meth-title-badge { display: inline-block; background: #eaf1e4; color: #42663b; border-radius: 6px; padding: 8px 14px; margin-bottom: 24px; font-size: 12px; font-weight: 600; }
+.meth-content-p, .site-prose { color: #526356; font-size: 15px; line-height: 1.9; }
+.meth-content-p h1, .site-prose h1 { font-size: 30px; }
+.meth-content-p h2, .site-prose h2 { font-size: 25px; }
+.meth-content-p h3, .site-prose h3 { font-size: 21px; color: #193b2c; }
+.meth-content-p img, .site-prose img, .meth-content-p video, .site-prose video { max-width: 100%; height: auto; border-radius: 6px; }
+.meth-content-p iframe, .site-prose iframe { max-width: 100%; }
+.site-prose table, .meth-content-p table { display: block; max-width: 100%; overflow-x: auto; }
+.site-prose a, .meth-content-p a:not([class]) { color: #397149; text-decoration: underline; text-underline-offset: 3px; }
+.meth-map-container { padding: 16px; margin-bottom: 28px; overflow: hidden; }
+.meth-map-container iframe { width: 100%; max-width: 100%; border: 0; border-radius: 6px; }
+.meth-team-card, .meth-thesard-card, .meth-output-card { height: 100%; display: flex; flex-direction: column; overflow: hidden; transition: border-color .2s, box-shadow .2s; }
+.meth-team-card:hover, .meth-thesard-card:hover, .meth-output-card:hover { border-color: #89aa7b; box-shadow: 0 10px 24px rgba(27,59,40,.06); }
+.meth-team-img, .meth-thesard-img, .meth-card-img-wrapper { height: 230px; position: relative; background: #eef4e7; overflow: hidden; }
+.meth-team-img img, .meth-thesard-img img, .meth-card-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+.meth-team-overlay, .meth-card-overlay { position: absolute; right: 12px; bottom: 12px; left: 12px; display: flex; justify-content: center; }
+.meth-team-info, .meth-thesard-info, .meth-card-body { padding: 24px; }
+.meth-thesard-info { flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+.meth-team-name, .meth-thesard-name { color: #193b2c; font-size: 16px; line-height: 1.6; margin-bottom: 8px; }
+.meth-team-role, .meth-thesard-type { color: #397149; font-size: 12px; line-height: 1.8; }
+.meth-thesard-axe { display: inline-block; background: #eaf1e4; color: #42663b; padding: 5px 10px; margin: 12px 0; border-radius: 6px; font-size: 11px; }
+.meth-thesard-date { color: #657466; font-size: 12px; line-height: 1.8; margin-bottom: 16px; }
+.meth-output-card:not(.site-image-card) { padding: 28px; align-items: flex-start; }
+.meth-output-icon { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 10px; background: #eef4e7; color: #48703a; font-size: 19px; margin-bottom: 22px; }
+.meth-output-title { color: #193b2c; font-size: 18px; line-height: 1.6; margin-bottom: 14px; }
+.meth-output-author { color: #657466; font-size: 14px; line-height: 1.8; margin-bottom: 24px; }
+.meth-btn-outline, .meth-btn-pdf, .meth-btn-white, .meth-btn-cv { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #cbd8c5; background: #f5f8f1; color: #397149; border-radius: 6px; padding: 11px 16px; font-size: 13px; font-weight: 600; line-height: 1.6; transition: background .2s, color .2s; }
+.meth-btn-outline:hover, .meth-btn-pdf:hover, .meth-btn-white:hover, .meth-btn-cv:hover { background: #193b2c; color: #fff; }
+.meth-btn-white, .meth-btn-cv { background: #fff; }
+.meth-output-card > .meth-btn-outline { margin-bottom: 24px; }
+.meth-filter-btn { border: 1px solid #cbd8c5; color: #397149; background: #fff; border-radius: 6px; padding: 10px 18px; font-size: 13px; font-weight: 600; margin: 4px; }
+.meth-filter-btn:hover, .meth-filter-btn.active { background: #193b2c; color: #fff; border-color: #193b2c; }
+.meth-rapport-accordion, .meth-sub-accordion, .meth-accordion { border: 1px solid #e0e7dc; border-radius: 10px; overflow: hidden; width: 100%; }
+.meth-sub-accordion { margin: 12px 0; }
+.site-content .accordion-item { border-color: #e0e7dc; }
+.site-content .accordion-button { background: #fff; color: #193b2c; padding: 20px 24px; font-size: 15px; font-weight: 600; line-height: 1.6; box-shadow: none; }
+.site-content .accordion-button:not(.collapsed) { background: #eef4e7; color: #193b2c; }
+.site-content .accordion-button:focus-visible { outline: 3px solid #c28c36; outline-offset: -3px; }
+.meth-sub-accordion .accordion-button, .meth-accordion .accordion-button { font-size: 14px; padding: 16px 20px; }
+.meth-meeting-card, .meth-rapport-card { background: #fff; border: 1px solid #e0e7dc; border-radius: 8px; padding: 24px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.meth-meeting-card:last-child, .meth-rapport-card:last-child { margin-bottom: 0; }
+.meth-meeting-title, .meth-rapport-title { font-size: 17px; color: #193b2c; line-height: 1.6; margin-bottom: 10px; }
+.meth-meeting-meta, .meth-rapport-meta { color: #657466; font-size: 13px; line-height: 1.8; }
+.meth-meeting-meta { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.meth-meeting-meta i { color: #48703a; margin-right: 6px; }
+.meth-accordion .list-group-item { padding: 14px 18px; font-size: 13px; border-color: #e0e7dc; }
+.meth-accordion .list-group-item a { color: #397149; }
+.site-gallery-card { height: 100%; background: #fff; border: 1px solid #e0e7dc; border-radius: 10px; overflow: hidden; }
+.site-gallery-image { display: block; background: #eef4e7; overflow: hidden; }
+.site-gallery-card img { width: 100%; height: 250px; object-fit: cover; transition: transform .2s; }
+.site-gallery-card a:hover img { transform: scale(1.03); }
+.site-gallery-card video { display: block; width: 100%; height: 250px; background: #193b2c; }
+.site-gallery-card h3 { padding: 22px 24px; font-size: 16px; line-height: 1.7; color: #193b2c; margin: 0; }
+.site-empty { padding: 48px 24px; text-align: center; background: #fff; border: 1px dashed #cbd8c5; border-radius: 10px; }
+.site-empty .home-resource-icon { margin: 0 auto 22px; }
+.site-empty h2 { font-size: 22px; }
+.site-empty p { max-width: 480px; margin: 16px auto 0; font-size: 14px; line-height: 1.8; }
+.home-page .bg-footer { background-color: #163e2f !important; }
+.home-page .bg-footer .bg-primary { background-color: #234d37 !important; }
+@media (max-width: 991.98px) {
+    .site-hero { padding-top: 40px; padding-bottom: 44px; }
+}
+@media (max-width: 767.98px) {
+    .site-hero { padding-left: 12px; padding-right: 12px; }
+    .site-content { padding-top: 32px; }
+    .site-content > .container { padding-left: 24px; padding-right: 24px; }
+    .site-breadcrumb { margin-bottom: 26px; }
+    .site-content h2 { font-size: 24px; }
+    .meth-card, .meth-summary-box, .site-prose { padding: 24px; }
+    .meth-meeting-card, .meth-rapport-card { align-items: flex-start; flex-direction: column; padding: 20px; gap: 16px; }
+    .site-content .accordion-body.p-4 { padding: 16px !important; }
+    .site-content .accordion-button { padding: 16px; }
+    .meth-map-container { padding: 8px; }
+}

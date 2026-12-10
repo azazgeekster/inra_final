@@ -7,5 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Rapport extends Model
 {
+    protected $guarded = [];
+
     use HasFactory;
 }

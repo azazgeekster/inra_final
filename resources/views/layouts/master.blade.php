@@ -33,9 +33,12 @@
     <!-- Template Stylesheet -->
    
     <link href="{{ url('css/style.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/home.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/site.css') }}" rel="stylesheet">
+    @stack('styles')
 </head>
 
-<body>
+<body class="home-page @yield('bodyClass')">
     <div id="spinner"
         class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
         <div class="spinner"></div>
@@ -47,7 +50,7 @@
                 <div class="col-lg-3">
                     <div class="d-flex align-items-center justify-content-center">
                         <a href="#" class="navbar-brand ms-lg-5">
-                            <img class="img img-fluid" src="{{ url('img/' . $brand) }}" alt="logo_andoza">
+                            <img class="img img-fluid" src="{{ url('img/' . $brand) }}" alt="{{ ['andoza.png' => 'Projet DARED', 'inra.png' => 'INRA', 'cgf.png' => 'Fonds Vert pour le Climat', 'ada.png' => 'Agence pour le Développement Agricole'][$brand] }}">
                         </a>
                     </div>
                 </div>
@@ -58,22 +61,22 @@
     {{-- Nav header start --}}
     <div class="container-fluid position-relative p-0">
         <nav class="navbar navbar-expand-lg navbar-dark px-5 py-3 py-lg-0 ">
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <button class="navbar-toggler" aria-label="Ouvrir le menu" aria-controls="navbarCollapse" aria-expanded="false" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
                 <span class="fa fa-bars"></span>
             </button>
 
             <div class="collapse navbar-collapse" id="navbarCollapse">
                 <ul class="navbar-nav  py-0">
                     <li class="nav-item">
-                        <a class="nav-link active" aria-current="page"
+                        <a class="nav-link {{ request()->is('/') ? 'active' : '' }}" @if(request()->is('/')) aria-current="page" @endif
                             href="{{ url('/') }}">{{ __('Accueil') }}</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" aria-current="page" href="{{ route('gallery') }}">{{ __('Gallery') }}</a>
+                        <a class="nav-link {{ request()->routeIs('gallery') ? 'active' : '' }}" @if(request()->routeIs('gallery')) aria-current="page" @endif href="{{ route('gallery') }}">{{ __('Galerie') }}</a>
                     </li>
                     {{-- Link1: Management --}}
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                        <a class="nav-link dropdown-toggle {{ request()->is('management/*') ? 'active' : '' }}" href="#" role="button" data-bs-toggle="dropdown"
                             aria-expanded="false">
                             Management
                         </a>
@@ -116,7 +119,7 @@
                     {{-- //Link:*Management --}}
                     {{-- Link2: Méthodologies --}}
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                        <a class="nav-link dropdown-toggle {{ request()->is('methodologies/*') ? 'active' : '' }}" href="#" role="button" data-bs-toggle="dropdown"
                             aria-expanded="false">
                             Méthodologies
                         </a>
@@ -178,7 +181,7 @@
 
                         {{-- Link2: Resultats --}}
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                        <a class="nav-link dropdown-toggle {{ request()->is('resultats/*', 'outputs/*') ? 'active' : '' }}" href="#" role="button" data-bs-toggle="dropdown"
                             aria-expanded="false">
                             Résultats/Outputs
                         </a>
@@ -308,7 +311,7 @@
                     <div class="col-lg-6">
                         <div
                             class="d-flex flex-column align-items-center justify-content-center text-center h-100 bg-primary p-4">
-                            <a href="index.html" class="navbar-brand">
+                            <a href="{{ route('contrat') }}" class="navbar-brand">
                                 <h3 class="m-0 text-white"><i class="fa fa-user-tie me-2"></i>Convention de droit
                                     commun</h3>
                             </a>
@@ -367,6 +370,7 @@
         {{-- <script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script> --}}
         @stack('js')
         <script>
+            if ($.fn.DataTable && $('#myTable').length) {
             $('#myTable').DataTable({
         dom: 'Bfrtip',
         buttons: [
@@ -375,6 +379,7 @@
           'pdf',
         ]
       });
+            }
 
             //    tinymce.init({
             //         selector: '#ed',

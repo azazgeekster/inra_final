@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class These extends Model
 {
+    protected $guarded = [];
+
     use HasFactory;
 
     public function encadrants()

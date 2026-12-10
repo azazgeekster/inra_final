@@ -1,4 +1,5 @@
 @extends('layouts.master')
+@section('bodyClass', 'inner-page')
 
 @php
     // if(!empty($axe['axe']))
@@ -10,51 +11,50 @@
 @section('pageTitle', $pageTitle)
 
 @section('content')
-    <div class="container-fluid bg-dark py-5 bg-header" style="margin-bottom: 90px;">
-        <div class="row py-5">
-            <div class="col-12 pt-lg-5 mt-lg-5 text-center">
-                <p class="display-3 text-white animated zoomIn">Méthodologies |
-                    {{ $axe['axe'] }}
-                </p>
-                <i class="fa fa-circle text-white px-2"></i>
-                <h4 class="text-white animated zoomIn">Titre Axe:
-                    <span class="text-warning">
-                        @empty($axe['axe_title'])
-                            {{ $axe['axe'] }}
-                        @else
-                            {{ $axe['axe_title']->titre_axe }}
-                        @endempty
-                    </span>
-                </h4>
-                {{-- {{ Breadcrumbs::render('doyen') }} --}}
+@include('partials.site_header', ['title' => 'Méthodologies', 'section' => 'Recherche', 'description' => 'Explorez les activités et les méthodes de recherche mises en œuvre dans cet axe.', 'axis' => $axe['axe'], 'axisTitle' => $axe['axe_title']->titre_axe ?? null])
+</div>{{-- Close the shared navigation header. --}}
+
+<main class="site-content">
+
+<div class="container mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="meth-summary-box text-center">
+                <h3 class="text-gradient mb-4">Sommaire des Activités</h3>
+                @if($activities->isEmpty())
+                    <div class="alert alert-light text-muted border-0 shadow-sm" role="alert">
+                        <i class="fa fa-info-circle me-2"></i> Pas d'activités pour le moment
+                    </div>
+                @else
+                    <ul class="meth-summary-list text-start">
+                        @foreach ($activities as $activity)
+                            <li>
+                                <a href="#activity-{{ $loop->index + 1 }}" class="meth-summary-link">
+                                    {{ $activity->titre }}
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                @endif
             </div>
         </div>
     </div>
-    </div>{{-- close nav header --}}
-    <div class="container">
-        {{-- {{$activities[0]->axe}} --}}
-        <div class="section-title text-center position-relative pb-3 mb-4 mx-auto bg-white p-2 rounded "
-            style="max-width: 600px;">
-            <h3 class="mb-0">Activités
-            </h3>
+</div>
+
+@foreach ($activities as $activity)
+    <div class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <section id="activity-{{ $loop->index + 1 }}" class="meth-card">
+                    <span class="meth-title-badge">Activité {{ $loop->index + 1 }}</span>
+                    <h2 class="fw-bold text-dark mb-4">{{ $activity->titre }}</h2>
+                    <div class="meth-content-p">
+                        {!! $activity->corps !!}
+                    </div>
+                </section>
+            </div>
         </div>
-        <h3>Sommaire</h3>
-        @empty($activities)
-            Pas d'activités pour le moment
-        @else
-            <ul class="list-groupe bg-light p-4 border border-2">
-                @foreach ($activities as $activity)
-                    <li class="list-geroup-item fw-bold"><a href="#{{ $loop->index + 1 }}">{{ $activity->titre }}</a></li>
-                @endforeach
-            </ul>
-        @endempty
     </div>
-    @foreach ($activities as $activity)
-        <div class="container my-5">
-            <section id="{{ $loop->index + 1 }}" class="bg-light border border-2 p-4 rounded " style="min-height:100vh">
-                <h2>{{ $activity->titre }}</h2>
-                <p style="font-size: 1.25rem;">{!! $activity->corps !!}</p>
-            </section>
-        </div>
-    @endforeach
+@endforeach
+</main>
 @endsection

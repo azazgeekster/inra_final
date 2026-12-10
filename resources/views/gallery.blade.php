@@ -1,58 +1,53 @@
 @extends('layouts.master')
-
-@section('pageTitle', 'Gallery')
+@section('pageTitle', 'Galerie — Projet DARED')
+@section('bodyClass', 'inner-page')
 
 @section('content')
-    {{-- Slider --}}
-    <div class="container-fluid bg-dark py-3 bg-header" style="margin-bottom: 70px;">
-        <div class="row py-5">
-            <div class="col-12 pt-lg-5 mt-lg-5 text-center">
-                <p class="display-4 text-white animated zoomIn">Gallery</p>
-                <i class="bi bi-circle text-white px-2"></i>
-                <h3 class="text-white animated zoomIn">
-                    <span class="text-warning">
-            </div>
-        </div>
-    </div>
-    </div>{{-- close nav header --}}
-
-    <div class="container">
-        <div class="row">
-            {{-- @foreach ($images as $image) --}}
-            @foreach (\App\Models\Gallery::all() as $item)
-                @php
-                    $extension = pathinfo($item->image, PATHINFO_EXTENSION);
-                    $isImage = in_array($extension, ['jpg', 'jpeg', 'png', 'gif']);
-                    $isVideo = in_array($extension, ['mp4', 'mov', 'avi']);
-                @endphp
-                <div class="col-lg-4">
-                    <div class="blog-item position-relative overflow-hidden border border">
-                        @if ($isImage)
-                            <a href="{{ url('storage/' . $item->image) }}" data-lightbox="x"
-                                data-title="{{ $item->title }}">
-                                <img class="img-fluid" src="{{ url('storage/' . $item->image) }}" alt="{{ $item->title }}">
-                                <div class="blog-overlay">
-                                    <p class="text-white">{{$item->title}}</p>
-                                </div>
-                                 
-                            </a>
-                            
-                        @elseif ($isVideo)
-                            <a href="{{ url('storage/' . $item->image) }}" data-lightbox="x"
-                                data-title="{{ $item->title }}" data-href="{{ url('storage/' . $item->image) }}">
-                                <video controls class="w-100" poster="{{ url('storage/' . $item->image) }}">
-                                    <source  src="{{ url('storage/' . $item->image) }}" type="video/mp4">
-                                </video>
-                            </a>
-                            
-                        @endif
-                        
-                    </div>
+    @include('partials.site_header', ['title' => 'Le projet en images', 'section' => 'Galerie', 'description' => 'Découvrez les activités et la vie du projet à travers les images et les vidéos.'])
+    </div>{{-- Close the shared navigation header. --}}
+    <main class="site-content">
+        <section class="container mb-5" aria-labelledby="gallery-title">
+            <div class="home-section-heading">
+                <div>
+                    <span class="home-section-label">Sur le terrain</span>
+                    <h2 id="gallery-title">Galerie du projet</h2>
                 </div>
-            @endforeach
-
-
-            {{-- @endforeach --}}
-        </div>
-    </div>
+                <p>Un regard sur les activités du projet DARED.</p>
+            </div>
+            <div class="row g-4">
+                @forelse ($gallery as $item)
+                    @php
+                        $extension = strtolower(pathinfo($item->image, PATHINFO_EXTENSION));
+                        $isImage = in_array($extension, ['jpg', 'jpeg', 'png', 'gif', 'webp']);
+                        $isVideo = in_array($extension, ['mp4', 'mov', 'avi', 'webm']);
+                    @endphp
+                    <div class="col-lg-4 col-md-6">
+                        <article class="site-gallery-card">
+                            @if ($isImage)
+                                <a class="site-gallery-image" href="{{ url('storage/' . $item->image) }}" data-lightbox="project-gallery" data-title="{{ $item->title }}">
+                                    <img src="{{ url('storage/' . $item->image) }}" alt="{{ $item->title }}" loading="lazy">
+                                </a>
+                            @elseif ($isVideo)
+                                <video controls preload="metadata" aria-label="{{ $item->title }}">
+                                    <source src="{{ url('storage/' . $item->image) }}">
+                                    <a href="{{ url('storage/' . $item->image) }}">Ouvrir la vidéo</a>
+                                </video>
+                            @else
+                                <div class="p-4"><a class="meth-btn-outline" href="{{ url('storage/' . $item->image) }}" target="_blank" rel="noopener noreferrer">Consulter le fichier <span class="fa fa-external-link" aria-hidden="true"></span></a></div>
+                            @endif
+                            <h3>{{ $item->title }}</h3>
+                        </article>
+                    </div>
+                @empty
+                    <div class="col-12">
+                        <div class="site-empty">
+                            <span class="home-resource-icon fa fa-picture-o" aria-hidden="true"></span>
+                            <h2>La galerie se prépare</h2>
+                            <p>Les images et vidéos du projet seront disponibles ici dès leur publication.</p>
+                        </div>
+                    </div>
+                @endforelse
+            </div>
+        </section>
+    </main>
 @endsection

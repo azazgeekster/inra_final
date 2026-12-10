@@ -7,5 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Thesard extends Model
 {
+    protected $guarded = [];
+
     use HasFactory;
 }

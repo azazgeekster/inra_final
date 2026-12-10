@@ -1,4 +1,5 @@
 @extends('layouts.master')
+@section('bodyClass', 'inner-page')
 
 
 @php
@@ -7,49 +8,63 @@
 @section('pageTitle', $type)
 
 @section('content')
-    <div class="container-fluid bg-dark py-5 bg-header" style="margin-bottom: 90px;">
-        <div class="row py-5">
-            <div class="col-12 pt-lg-5 mt-lg-5 text-center">
-                <p class="display-3 text-white animated zoomIn">{{ $type }}</p>
-                <i class="fa fa-circle text-white px-2"></i>
-            </div>
-        </div>
-    </div>
-    </div>{{-- close nav header --}}
-    <div class="container">
-{{-- 
-        <div class="section-title text-center position-relative pb-3 mb-4 mx-auto" style="max-width: 600px;">
-            <h1 class="mb-0">Liste des {{ $type }}</h1>
-        </div> --}}
-        <div class="row">
+@include('partials.site_header', ['title' => $type, 'section' => 'Management', 'description' => 'Découvrez les étudiants et leurs travaux de recherche au sein du projet.'])
+</div>{{-- Close the shared navigation header. --}}
+
+<main class="site-content">
+
+<div class="container mb-5">
+    @if(isset($data) && $data->isNotEmpty())
+        <div class="row g-4 justify-content-center">
             @foreach ($data as $stagiaire)
-                <div class="col-lg-3 wow slideInUp " data-wow-delay="0.3s"
-                    style="visibility: visible; animation-delay: 0.3s; animation-name: slideInUp;">
-                    <div class="team-item  overflow-hidden border border-3">
-                        <div class="team-img position-relative overflow-hidden">
-                            @isset($stagiaire->photo)
-                                <img class="img-fluid w-100" src="{{ url('storage/' . $stagiaire->photo) }}"
-                                alt="{{$stagiaire->full_name}}">
+                <div class="col-lg-3 col-md-4 col-sm-6 " data-wow-delay="0.1s">
+                    <div class="meth-thesard-card">
+                        <div class="meth-thesard-img">
+                            @if($stagiaire->photo)
+                                <img src="{{ url('storage/' . $stagiaire->photo) }}" alt="{{ $stagiaire->full_name }}">
                             @else
-                                <img class="img-fluid w-100" src="{{ url('img/avatar.png') }}"
-                                alt="{{$stagiaire->full_name }}">
-                            @endisset
+                                <div class="w-100 h-100 d-flex align-items-center justify-content-center bg-light text-muted">
+                                    <i class="fa fa-user fs-1 opacity-25"></i>
+                                </div>
+                            @endif
                         </div>
-                        <div class="text-center py-2 bg-light">
-                            <h5 class="text-primary text-uppercase">{{ $stagiaire->full_name }}</h5>
-                            <h6 class="text-uppercase  text-dark">{{ $stagiaire->type }}</h6>
-                            <hr class="w-50 mx-auto bg-dark my-2">
-                            <h6 class="text-uppercase  text-dark">{{ $stagiaire->axe }}</h6>
+                        <div class="meth-thesard-info">
+                            <h5 class="meth-thesard-name text-uppercase">{{ $stagiaire->full_name }}</h5>
+                            <div class="meth-thesard-type text-uppercase">{{ $stagiaire->type }}</div>
+
+                            <div>
+                                <span class="meth-thesard-axe text-uppercase">Axe {{ $stagiaire->axe }}</span>
+                            </div>
+
                             @isset($stagiaire->soutenu_le)
-                            <h6 class="text-dark">Soutenu le: {{ \Carbon\Carbon::parse($stagiaire->soutenu_le)->format('d-m-Y') }}</h6>
+                                <div class="meth-thesard-date">
+                                    <i class="fa fa-calendar-check-o me-1"></i> Soutenu le: {{ \Carbon\Carbon::parse($stagiaire->soutenu_le)->format('d-m-Y') }}
+                                </div>
                             @endisset
+
                             @isset($stagiaire->fichier)
-                                <a class="btn btn-sm btn-outline-danger fw-bold" href="{{ url('storage/' . $stagiaire->fichier) }}"><i class="fa fa-file-pdf-o"></i> Rapport</a>
+                                <div class="mt-auto pt-2">
+                                    <a class="meth-btn-pdf text-decoration-none d-inline-block w-100" href="{{ url('storage/' . $stagiaire->fichier) }}" target="_blank" rel="noopener noreferrer">
+                                        <i class="fa fa-file-pdf-o me-1"></i> Rapport
+                                    </a>
+                                </div>
                             @endisset
                         </div>
                     </div>
                 </div>
             @endforeach
         </div>
-    </div>
+    @else
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <div class="alert alert-light text-muted border-0 shadow-sm rounded-4 p-5" role="alert">
+                    <i class="fa fa-graduation-cap mb-3 fs-1 d-block text-gray-300"></i>
+                    <h4 class="fw-bold">Pas de stagiaires</h4>
+                    <p class="mb-0">Aucun stagiaire n'est disponible pour le moment.</p>
+                </div>
+            </div>
+        </div>
+    @endif
+</div>
+</main>
 @endsection

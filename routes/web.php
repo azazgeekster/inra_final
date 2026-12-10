@@ -88,6 +88,3 @@ Route::prefix('outputs/axe')->group(function () {
     Route::get('{axe}/fiches_techniques', [RoutesController::class, 'getFiches'])->name('outputs.fiches');
 });
 
-Route::group(['prefix' => 'admin'], function () {
-    Voyager::routes();
-});

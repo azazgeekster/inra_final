@@ -1,38 +1,34 @@
 @extends('layouts.master')
+@section('bodyClass', 'inner-page')
 
 @section('pageTitle', 'Resultats : ' . $axe['axe'])
 
 
 @section('content')
-    {{-- @include('partials.page_header', ['titre_axe'=>$titre_axe, 'rapports'=>$rapports]) --}}
-    <div class="container-fluid bg-dark py-5 bg-header" style="margin-bottom: 90px;">
-        <div class="row py-5">
-            <div class="col-12 pt-lg-5 mt-lg-5 text-center">
-                <p class="display-4 text-white animated zoomIn">Résultats / {{ $axe['axe'] }} </p>
-                <i class="bi bi-circle text-white px-2"></i>
-                <h3 class="text-white animated zoomIn">
-                    <span class="text-warning">
-                        @empty($axe['axe_title'])
-                            Entrer un titre pour {{ $axe['axe'] }}
-                        @else
-                        Titre: 
-                            {{ $axe['axe_title']->titre_axe }}
-                        @endempty
-                    </span></h3>
+@include('partials.site_header', ['title' => 'Résultats de recherche', 'section' => 'Recherche', 'description' => 'Retrouvez les rapports et les résultats du projet, classés par année.', 'axis' => $axe['axe'], 'axisTitle' => $axe['axe_title']->titre_axe ?? null])
+</div>{{-- Close the shared navigation header. --}}
+
+<main class="site-content">
+
+<div class="container mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10 text-center mb-5">
+            <h2 class="text-gradient mb-0">Les Rapports</h2>
+        </div>
+        <div class="col-lg-12">
+            <div class="meth-content-p">
+                @if(isset($rapports) && $rapports->isNotEmpty())
+                    @include('partials.resultats_axe_template', ['rapports' => $rapports])
+                @else
+                    <div class="alert alert-light text-center text-muted border-0 shadow-sm rounded-4 p-5" role="alert">
+                        <i class="fa fa-folder-open mb-3 fs-1 d-block text-gray-300"></i>
+                        <h4 class="fw-bold">Pas de rapports</h4>
+                        <p class="mb-0">Aucun rapport n'est disponible pour le moment.</p>
+                    </div>
+                @endif
             </div>
         </div>
     </div>
-    </div>{{-- close nav header --}}
-    <div class="section-title text-center position-relative pb-3 mb-4 mx-auto bg-white p-4 rounded" style="max-width: 600px;">
-        <h1 class="mb-0">Les rapports</h1>
-        {{-- <h4 class="mb-0">(Annuels/Semerstriels)</h4> --}}
-    </div>
-    <div class="container">
-        {{-- {{dd($rapports)}} --}}
-        @empty(!$rapports)
-            @include('partials.resultats_axe_template', ['rapports' => $rapports])
-        @else
-            Pas de rapports pour le moment
-        @endempty
-    </div>
+</div>
+</main>
 @endsection

@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Chercheur extends Model
 {
+    protected $guarded = [];
+
     use HasFactory;
     
     public function theses()

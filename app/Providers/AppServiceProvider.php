@@ -3,8 +3,6 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
-use TCG\Voyager\Facades\Voyager;
-use App\VoyagerFormFields\ChercheurDropdown;
 use Illuminate\Pagination\Paginator;
 
 class AppServiceProvider extends ServiceProvider
@@ -16,7 +14,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        //  Voyager::addFormField(ChercheurDropdown::class);
+
     }
 
     /**
